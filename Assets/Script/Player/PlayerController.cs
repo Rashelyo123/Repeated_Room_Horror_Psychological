@@ -150,7 +150,9 @@ public class PlayerController : MonoBehaviour
 
     private void HandleCameraRotation()
     {
-        rotationX -= Input.GetAxis("Mouse Y") * lookSpeed;
+        float look = lookSpeed * GameSettings.MouseSensitivity;
+
+        rotationX -= Input.GetAxis("Mouse Y") * look;
         rotationX = Mathf.Clamp(rotationX, -lookXLimit, lookXLimit);
 
         Quaternion cameraTargetRotation = Quaternion.Euler(rotationX, 0, 0);
@@ -163,7 +165,7 @@ public class PlayerController : MonoBehaviour
             );
         }
 
-        targetRotationY += Input.GetAxis("Mouse X") * lookSpeed;
+        targetRotationY += Input.GetAxis("Mouse X") * look;
         Quaternion playerTargetRotation = Quaternion.Euler(0, targetRotationY, 0);
         transform.rotation = Quaternion.Slerp(
             transform.rotation,

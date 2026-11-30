@@ -27,7 +27,7 @@ MonoBehaviour:
     m_Value: 18
   saturation:
     m_OverrideState: 1
-    m_Value: -20
+    m_Value: -35
 --- !u!114 &-4685053226648785103
 MonoBehaviour:
   m_ObjectHideFlags: 3

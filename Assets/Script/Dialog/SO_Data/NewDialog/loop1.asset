@@ -23,7 +23,7 @@ MonoBehaviour:
         Data4: 1530643992
       Path: event:/VoiceOver/VO_Loop1_1
     delay: 0
-  - text: I can't remember anything.
+  - text: I can't remember anything
     voiceEvent:
       Guid:
         Data1: -280790759

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Arthur
   lines:
-  - text: huh..I'm... back in the living room?.
+  - text: huh..I'm... back in the living room?
     voiceEvent:
       Guid:
         Data1: -1796617007

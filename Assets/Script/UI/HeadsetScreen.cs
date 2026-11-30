@@ -6,6 +6,7 @@ public class HeadsetScreen : MonoBehaviour
 {
     [SerializeField] CanvasGroup blackScreen;  // CanvasGroup di panel HeadsetScreen
     [SerializeField] CanvasGroup headsetText;  // CanvasGroup di teks
+    [SerializeField] CanvasGroup headsetLogo;  // CanvasGroup di logo
     [SerializeField] string nextScene = "Loop1";
 
     [SerializeField] float fadeToBlack = 1f;
@@ -27,12 +28,21 @@ public class HeadsetScreen : MonoBehaviour
     {
         blackScreen.blocksRaycasts = true;
         headsetText.alpha = 0;
+        headsetLogo.alpha = 0;
 
         yield return Fade(blackScreen, 0, 1, fadeToBlack);
-        yield return Fade(headsetText, 0, 1, textFadeIn);
-        yield return new WaitForSeconds(textHold);
-        yield return Fade(headsetText, 1, 0, textFadeOut);
-        yield return new WaitForSeconds(blackPause);
+
+        // Fade In teks & logo bersamaan
+        StartCoroutine(Fade(headsetText, 0, 1, textFadeIn));
+        yield return Fade(headsetLogo, 0, 1, textFadeIn);
+
+        yield return new WaitForSecondsRealtime(textHold);
+
+        // Fade Out teks & logo bersamaan
+        StartCoroutine(Fade(headsetText, 1, 0, textFadeOut));
+        yield return Fade(headsetLogo, 1, 0, textFadeOut);
+
+        yield return new WaitForSecondsRealtime(blackPause);
 
         SceneManager.LoadScene(nextScene);
     }

@@ -14,12 +14,12 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Arthur
   lines:
-  - text: Maybe this fits
+  - text: Hmm.. it should be around here
     voiceEvent:
       Guid:
-        Data1: -1700837085
-        Data2: 1177195928
-        Data3: -330603387
-        Data4: -1058234950
-      Path: event:/VoiceOver/VO_Loop9_2
-    delay: 0
+        Data1: 0
+        Data2: 0
+        Data3: 0
+        Data4: 0
+      Path: 
+    delay: 2

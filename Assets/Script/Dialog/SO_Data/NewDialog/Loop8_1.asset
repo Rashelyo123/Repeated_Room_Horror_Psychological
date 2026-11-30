@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Arthur
   lines:
-  - text: It's empty.
+  - text: It's empty
     voiceEvent:
       Guid:
         Data1: 1166823012

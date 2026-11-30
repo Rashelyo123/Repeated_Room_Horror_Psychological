@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   characterName: Arthur
   lines:
-  - text: It's broken.
+  - text: It's broken
     voiceEvent:
       Guid:
         Data1: -239845052
