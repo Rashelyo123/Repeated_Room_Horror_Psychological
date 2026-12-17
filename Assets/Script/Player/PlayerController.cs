@@ -148,6 +148,17 @@ public class PlayerController : MonoBehaviour
         RuntimeManager.PlayOneShotAttached(flashlightSound, gameObject);
     }
 
+    // Synchronize both mouse targets with a scripted turn so control resumes here.
+    public void SetViewDirection(Vector3 direction)
+    {
+        if (!playerCamera || direction.sqrMagnitude < 0.000001f) return;
+        Vector3 angles = Quaternion.LookRotation(direction).eulerAngles;
+        targetRotationY = angles.y;
+        rotationX = Mathf.Clamp(Mathf.DeltaAngle(0f, angles.x), -lookXLimit, lookXLimit);
+        transform.rotation = Quaternion.Euler(0f, targetRotationY, 0f);
+        playerCamera.transform.localRotation = Quaternion.Euler(rotationX, 0f, 0f);
+    }
+
     private void HandleCameraRotation()
     {
         float look = lookSpeed * GameSettings.MouseSensitivity;

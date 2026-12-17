@@ -8646,6 +8646,10 @@ MonoBehaviour:
       Data4: -1440668887
     Path: event:/SFX_Mechanic/Loop4_MainSwitch
   headBobController: {fileID: 1968075651}
+  turnSeconds: 0.7
+  maxSpeed: 100
+  holdSeconds: 1.5
+  mouseOverride: 0.8
 --- !u!4 &840841179
 Transform:
   m_ObjectHideFlags: 0
@@ -14802,7 +14806,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 840841178}
         m_TargetAssemblyTypeName: BloodCreature, Assembly-CSharp
-        m_MethodName: StartBloodReactionTimeline
+        m_MethodName: StartBloodReaction
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -14812,6 +14816,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 1704202603}
+        m_TargetAssemblyTypeName: SubtleCameraNudge, Assembly-CSharp
+        m_MethodName: CancelNudge
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 0
 --- !u!4 &1290274213 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2801352732443167978, guid: 3f3d7cc475c1e8a4e9fcdcb2c6444bf9,
@@ -21343,7 +21359,7 @@ PlayableDirector:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1878645556}
-  m_Enabled: 1
+  m_Enabled: 0
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: f43cedf93acaa5642a7a73a61c8950cb, type: 2}
   m_InitialState: 0
@@ -23776,7 +23792,7 @@ PrefabInstance:
     - target: {fileID: 2801352732443167978, guid: 3f3d7cc475c1e8a4e9fcdcb2c6444bf9,
         type: 3}
       propertyPath: m_LocalScale.x
-      value: 2.635836
+      value: 1.75
       objectReference: {fileID: 0}
     - target: {fileID: 2801352732443167978, guid: 3f3d7cc475c1e8a4e9fcdcb2c6444bf9,
         type: 3}
@@ -25083,6 +25099,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
+      - m_Target: {fileID: 1704202603}
+        m_TargetAssemblyTypeName: SubtleCameraNudge, Assembly-CSharp
+        m_MethodName: PlayNudge
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 0
 --- !u!65 &543450652896659708
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -28209,6 +28237,60 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
+--- !u!1 &1704202601
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1704202602}
+  - component: {fileID: 1704202603}
+  m_Layer: 0
+  m_Name: Camera Nudge - Blood Trail
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1704202602
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704202601}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1704202603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1704202601}
+  m_Enabled: 0
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03f688350bd24c359bf6d381676ebc16, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  player: {fileID: 1899837552}
+  target: {fileID: 592589685}
+  useRendererCenter: 1
+  worldOffset: {x: 0, y: 0, z: 0}
+  maxDegrees: 5
+  intensity: 1
+  delay: 0
+  easeIn: 0.4
+  easeOut: 0.6
+  duringTimeline: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -28242,3 +28324,4 @@ SceneRoots:
   - {fileID: 840841179}
   - {fileID: 1171478633}
   - {fileID: 1994779190}
+  - {fileID: 1704202602}
